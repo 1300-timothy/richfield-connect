@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Profile | Richfield Connect</title>
+  <meta name="description" content="Your Richfield Connect academic profile." />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <nav class="navbar" aria-label="Primary">
+    <a href="index.html" class="brand"><span class="brand-mark">R</span> Richfield Connect</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="signup.html">Sign Up</a></li>
+      <li><a href="profile.html">Profile</a></li>
+      <li><a href="feed.html">Feed</a></li>
+    </ul>
+  </nav>
+
+  <main class="container">
+    <!-- Shown when no user is registered yet -->
+    <section id="no-user" class="card" style="display:none; text-align:center;">
+      <h2>No profile yet</h2>
+      <p style="margin: 0.8rem 0 1.2rem;">You need to register before viewing your profile.</p>
+      <a class="btn btn-primary" href="signup.html">Create your profile</a>
+    </section>
+
+    <!-- Profile content (populated dynamically from localStorage) -->
+    <section id="profile-content">
+      <div class="profile-header">
+        <div id="profile-avatar" class="profile-avatar">?</div>
+        <div class="profile-meta">
+          <h2 id="profile-name">—</h2>
+          <p id="profile-email">—</p>
+        </div>
+        <div style="margin-left:auto;">
+          <button id="sign-out" class="btn btn-secondary">Sign out</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="color: var(--rf-blue-dark); margin-bottom: 0.4rem;">About me</h3>
+        <p id="profile-bio">—</p>
+      </div>
+
+      <div class="card">
+        <h3 style="color: var(--rf-blue-dark); margin-bottom: 0.6rem;">Interests</h3>
+        <div id="profile-interests"></div>
+      </div>
+
+      <!-- Slide-toggle section (jQuery enhancement) -->
+      <div class="section-toggle" data-target="#detail-body">
+        <span>Account Details</span>
+        <span class="arrow">▾</span>
+      </div>
+      <div id="detail-body" class="card" style="margin-top:0;">
+        <div class="detail-row"><div class="label">Full Name</div><div class="value" id="detail-fullName">—</div></div>
+        <div class="detail-row"><div class="label">Student Number</div><div class="value" id="detail-studentNumber">—</div></div>
+        <div class="detail-row"><div class="label">Campus / DL</div><div class="value" id="detail-campus">—</div></div>
+        <div class="detail-row"><div class="label">Email Address</div><div class="value" id="detail-email">—</div></div>
+        <div class="detail-row"><div class="label">Registered</div><div class="value" id="detail-registered">—</div></div>
+      </div>
+
+      <div style="margin-top: 1.2rem;">
+        <a class="btn btn-primary" href="feed.html">Go to feed</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">&copy; <span id="year"></span> Richfield Connect • A student engagement initiative</footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

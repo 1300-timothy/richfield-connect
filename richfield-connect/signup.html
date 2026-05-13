@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up | Richfield Connect</title>
+  <meta name="description" content="Create your Richfield Connect account and join the student community." />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <nav class="navbar" aria-label="Primary">
+    <a href="index.html" class="brand"><span class="brand-mark">R</span> Richfield Connect</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="signup.html">Sign Up</a></li>
+      <li><a href="profile.html">Profile</a></li>
+      <li><a href="feed.html">Feed</a></li>
+    </ul>
+  </nav>
+
+  <main class="container">
+    <h1 class="page-title">Create your account</h1>
+    <p class="page-subtitle">Join Richfield Connect — your academic profile updates live as you type.</p>
+
+    <div class="form-grid">
+      <!-- ======= Sign-up Form ======= -->
+      <section class="card">
+        <form id="signup-form" novalidate>
+          <div class="form-group">
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName" name="fullName" autocomplete="name" />
+            <span class="error-msg"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="studentNumber">Student Number</label>
+            <input type="text" id="studentNumber" name="studentNumber" inputmode="numeric" />
+            <span class="error-msg"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="campus">Campus / DL</label>
+            <select id="campus" name="campus">
+              <option value="">-- Select --</option>
+              <option>Durban</option>
+              <option>Pietermaritzburg</option>
+              <option>Johannesburg</option>
+              <option>Pretoria</option>
+              <option>Cape Town</option>
+              <option>Port Elizabeth</option>
+              <option>Bloemfontein</option>
+              <option>Distance Learning (DL)</option>
+            </select>
+            <span class="error-msg"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" autocomplete="email" />
+            <span class="error-msg"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password (min. 8 characters)</label>
+            <input type="password" id="password" name="password" autocomplete="new-password" />
+            <span class="error-msg"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="confirmPassword">Confirm Password</label>
+            <input type="password" id="confirmPassword" name="confirmPassword" autocomplete="new-password" />
+            <span class="error-msg"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="interests">Interests (comma-separated)</label>
+            <input type="text" id="interests" name="interests" placeholder="e.g. Web Development, AI, Networking" />
+            <span class="error-msg"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="bio">Short Bio</label>
+            <textarea id="bio" name="bio" placeholder="Tell the community a little about yourself..."></textarea>
+            <span class="error-msg"></span>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Create my account</button>
+        </form>
+      </section>
+
+      <!-- ======= Live Profile Preview (jQuery) ======= -->
+      <aside class="preview-panel" aria-live="polite">
+        <h3>Live Profile Preview</h3>
+        <div id="preview-avatar" class="preview-avatar">?</div>
+        <div id="preview-name" class="preview-name">Your Name</div>
+        <div id="preview-bio" class="preview-bio">Your short bio will appear here...</div>
+        <div id="preview-tags" class="preview-tags"></div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">&copy; <span id="year"></span> Richfield Connect • A student engagement initiative</footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/signup.js"></script>
+</body>
+</html>
